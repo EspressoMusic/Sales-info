@@ -157,22 +157,26 @@
       ? ['#171717', '#404040', '#737373', '#a3a3a3', '#d4d4d4']
       : ['#ffffff', '#d4d4d4', '#a3a3a3', '#737373', '#525252'];
 
-    for (let i = 0; i < 32; i++) {
+    const count = 56;
+
+    for (let i = 0; i < count; i++) {
       const piece = document.createElement('span');
       piece.className = 'confetti-piece';
       piece.style.left = cx + 'px';
       piece.style.top = cy + 'px';
       piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-      const size = Math.random() * 8 + 6;
+      const size = Math.random() * 14 + 12;
       piece.style.width = size + 'px';
-      piece.style.height = (Math.random() * 6 + 4) + 'px';
-      piece.style.borderRadius = Math.random() > 0.4 ? '50%' : '2px';
-      piece.style.setProperty('--tx', ((Math.random() - 0.5) * 160).toFixed(1) + 'px');
-      piece.style.setProperty('--ty', ((Math.random() - 0.5) * 120 - 40).toFixed(1) + 'px');
-      piece.style.setProperty('--rot', (Math.random() * 720 + 180).toFixed(0) + 'deg');
-      piece.style.setProperty('--scale', (Math.random() * 0.6 + 0.8).toFixed(2));
-      piece.style.animationDelay = (Math.random() * 0.12).toFixed(2) + 's';
-      piece.style.animationDuration = (0.9 + Math.random() * 0.4).toFixed(2) + 's';
+      piece.style.height = (Math.random() * 10 + 8) + 'px';
+      piece.style.borderRadius = Math.random() > 0.35 ? '50%' : '3px';
+      const spreadX = (Math.random() - 0.5) * 280;
+      const spreadY = (Math.random() - 0.5) * 220 - 50;
+      piece.style.setProperty('--tx', spreadX.toFixed(1) + 'px');
+      piece.style.setProperty('--ty', spreadY.toFixed(1) + 'px');
+      piece.style.setProperty('--rot', (Math.random() * 900 + 180).toFixed(0) + 'deg');
+      piece.style.setProperty('--scale', (Math.random() * 0.8 + 1).toFixed(2));
+      piece.style.animationDelay = (Math.random() * 0.15).toFixed(2) + 's';
+      piece.style.animationDuration = (1.1 + Math.random() * 0.5).toFixed(2) + 's';
       document.body.appendChild(piece);
       piece.addEventListener('animationend', () => piece.remove());
     }
