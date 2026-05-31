@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal Terms & Policies — Premium Web</title>
+  <link rel="preload" href="fonts/PlusJakartaSans-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('premium-web-theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="legal-page">
+  <header class="legal-page__header">
+    <div class="container">
+      <a href="index.html" class="legal-page__back">&larr; Back to Sales Guide</a>
+      <h1>Legal Terms & Policies</h1>
+      <p class="legal-page__updated">Last updated: May 31, 2026</p>
+    </div>
+  </header>
+  <main class="legal-page__main container" id="legal-page-body">
+    <p class="legal-modal__loading">Loading policies…</p>
+  </main>
+  <script>
+    fetch('legal-content.html')
+      .then((r) => r.text())
+      .then((html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        document.getElementById('legal-page-body').innerHTML = doc.body.innerHTML;
+      });
+  </script>
+</body>
+</html>

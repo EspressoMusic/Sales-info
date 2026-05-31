@@ -5,36 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Premium business websites — ready in 72 hours. Agent sales guide.">
   <title>Premium Websites — Sales Guide</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/PlusJakartaSans-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('premium-web-theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (_) {}
+    })();
+  </script>
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
-  <canvas id="particles" aria-hidden="true"></canvas>
 
   <nav class="nav" aria-label="Page sections">
     <a href="#hero" class="nav__logo">
       <span class="nav__logo-dot"></span>
       Premium Web
     </a>
-    <div class="nav__links">
-      <a href="#advantages">Advantages</a>
-      <a href="#packages">Packages</a>
-      <a href="#care">Care Plans</a>
+    <div class="nav__actions">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" aria-pressed="false">
+        <span class="theme-toggle__icons" aria-hidden="true">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none"><path d="M21 14.5A8.5 8.5 0 1112.5 3a6.5 6.5 0 009.5 9.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="theme-toggle__track">
+          <span class="theme-toggle__thumb"></span>
+        </span>
+      </button>
+      <div class="nav__links">
+        <a href="#advantages">Advantages</a>
+        <a href="#packages">Packages</a>
+        <a href="#care">Care Plans</a>
+      </div>
     </div>
   </nav>
 
   <main>
     <!-- Hero -->
-    <section id="hero" class="section hero">
-      <div class="hero__mesh" aria-hidden="true"></div>
-      <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
-      <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
-      <div class="hero__orb hero__orb--3" aria-hidden="true"></div>
-      <div class="hero__grid" aria-hidden="true"></div>
+    <section id="hero" class="section hero" data-section>
+      <div class="hero__grid" data-parallax="0.15" aria-hidden="true"></div>
 
       <div class="container hero__inner">
         <div class="hero__content">
@@ -44,27 +56,20 @@
           </p>
           <h1 class="hero__title">
             <span class="hero__line reveal-line">Why This Offer</span>
-            <span class="hero__line reveal-line hero__line--accent">Is Easy to Sell</span>
+            <span class="hero__line reveal-line">Is Easy to Sell</span>
           </h1>
           <p class="hero__sub reveal" data-delay="2">
             Premium business websites with <strong>4 strong advantages</strong>
           </p>
         </div>
 
-        <div class="hero__visual reveal" data-delay="3" aria-hidden="true">
+        <div class="hero__visual reveal" data-delay="3" data-parallax="0.08" aria-hidden="true">
           <div class="hero__stat">
             <span class="hero__stat-num" data-count="72">0</span>
             <span class="hero__stat-label">Hours</span>
           </div>
           <svg class="hero__ring" viewBox="0 0 200 200">
-            <circle cx="100" cy="100" r="90" fill="none" stroke="url(#ringGrad)" stroke-width="2" stroke-dasharray="565" stroke-dashoffset="565" class="hero__ring-circle"/>
-            <defs>
-              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#6366f1"/>
-                <stop offset="50%" stop-color="#a855f7"/>
-                <stop offset="100%" stop-color="#06b6d4"/>
-              </linearGradient>
-            </defs>
+            <circle cx="100" cy="100" r="90" fill="none" stroke-width="1.5" stroke-dasharray="565" stroke-dashoffset="565" class="hero__ring-circle"/>
           </svg>
         </div>
       </div>
@@ -76,7 +81,7 @@
     </section>
 
     <!-- Marquee -->
-    <div class="marquee" aria-hidden="true">
+    <div class="marquee" data-scroll="fade-up" aria-hidden="true">
       <div class="marquee__track">
         <span>Premium website</span><span class="marquee__dot">◆</span>
         <span>Fast delivery</span><span class="marquee__dot">◆</span>
@@ -92,15 +97,19 @@
     </div>
 
     <!-- Advantages -->
-    <section id="advantages" class="section advantages">
+    <section id="advantages" class="section advantages" data-section>
       <div class="container">
-        <header class="section-header reveal">
-          <p class="eyebrow">The Edge</p>
-          <h2 class="section-title">4 Reasons<br><span class="gradient-text">Clients Say Yes</span></h2>
+        <header class="section-header" data-scroll="fade-up">
+          <p class="eyebrow" data-scroll="fade-up" data-scroll-delay="1">The Edge</p>
+          <h2 class="section-title">
+            <span class="title-line" data-scroll="line-up" data-scroll-delay="2">4 Reasons</span><br>
+            <span class="title-line title-line--sub" data-scroll="line-up" data-scroll-delay="3">Clients Say Yes</span>
+          </h2>
+          <div class="section-header__line" data-scroll="line-grow"></div>
         </header>
 
         <div class="advantages__grid">
-          <article class="advantage-card reveal-tilt" data-delay="0">
+          <article class="advantage-card" data-scroll="fade-right" data-scroll-delay="1">
             <div class="advantage-card__glow"></div>
             <div class="advantage-card__icon">
               <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/><path d="M24 14v10l7 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -110,7 +119,7 @@
             <p>A premium website delivered within 72 hours after the deal is closed and all details are received.</p>
           </article>
 
-          <article class="advantage-card reveal-tilt" data-delay="1">
+          <article class="advantage-card" data-scroll="fade-left" data-scroll-delay="2">
             <div class="advantage-card__glow"></div>
             <div class="advantage-card__icon">
               <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="10" width="32" height="28" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M8 18h32M16 26h8M16 32h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -120,7 +129,7 @@
             <p>Modern design, smooth animations, stunning graphics, and a professional look that feels like a high-level studio website — at a more affordable price than traditional agencies.</p>
           </article>
 
-          <article class="advantage-card reveal-tilt" data-delay="2">
+          <article class="advantage-card" data-scroll="fade-right" data-scroll-delay="3">
             <div class="advantage-card__glow"></div>
             <div class="advantage-card__icon">
               <svg viewBox="0 0 48 48" fill="none"><path d="M12 20c0-6.627 5.373-12 12-12s12 5.373 12 12v4c0 2.21-1.79 4-4 4H16c-2.21 0-4-1.79-4-4v-4z" stroke="currentColor" stroke-width="1.5"/><path d="M20 32v4M28 32v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -130,7 +139,7 @@
             <p>Clients get personal support and direct communication when they need help, without feeling lost or ignored.</p>
           </article>
 
-          <article class="advantage-card reveal-tilt" data-delay="3">
+          <article class="advantage-card" data-scroll="fade-left" data-scroll-delay="4">
             <div class="advantage-card__glow"></div>
             <div class="advantage-card__icon">
               <svg viewBox="0 0 48 48" fill="none"><path d="M24 8l4 8 9 1-6.5 6.5 1.5 9L24 28l-8 4.5 1.5-9L11 17l9-1 4-8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -144,10 +153,10 @@
     </section>
 
     <!-- Main Message -->
-    <section class="section message">
-      <div class="message__bg" aria-hidden="true"></div>
+    <section class="section message" data-section>
+      <div class="message__bg" data-parallax="0.06" aria-hidden="true"></div>
       <div class="container">
-        <p class="message__label reveal">Main Sales Message</p>
+        <p class="message__label" data-scroll="blur-in">Main Sales Message</p>
         <blockquote class="message__quote">
           <span class="message__word">Premium website.</span>
           <span class="message__word">Fast delivery.</span>
@@ -159,15 +168,19 @@
     </section>
 
     <!-- Packages -->
-    <section id="packages" class="section packages">
+    <section id="packages" class="section packages" data-section>
       <div class="container">
-        <header class="section-header reveal">
-          <p class="eyebrow">Commission Structure</p>
-          <h2 class="section-title">Website Packages<br><span class="gradient-text">+ 25% Commission</span></h2>
+        <header class="section-header" data-scroll="fade-up">
+          <p class="eyebrow" data-scroll="fade-up" data-scroll-delay="1">Commission Structure</p>
+          <h2 class="section-title">
+            <span class="title-line" data-scroll="line-up" data-scroll-delay="2">Website Packages</span><br>
+            <span class="title-line title-line--sub" data-scroll="line-up" data-scroll-delay="3">+ 25% Commission</span>
+          </h2>
+          <div class="section-header__line" data-scroll="line-grow"></div>
         </header>
 
         <div class="packages__grid">
-          <article class="package-card reveal-scale" data-delay="0">
+          <article class="package-card" data-scroll="scale-up" data-scroll-delay="1">
             <div class="package-card__badge">Starter</div>
             <h3>Premium Landing Page</h3>
             <div class="package-card__price">
@@ -175,11 +188,11 @@
             </div>
             <div class="package-card__commission">
               <span class="package-card__commission-label">Your Commission</span>
-              <span class="commission glow-text" data-value="300">$0</span>
+              <span class="commission" data-value="300">$0</span>
             </div>
           </article>
 
-          <article class="package-card package-card--featured reveal-scale" data-delay="1">
+          <article class="package-card package-card--featured" data-scroll="scale-up" data-scroll-delay="2">
             <div class="package-card__badge">Popular</div>
             <h3>Premium Business Website</h3>
             <div class="package-card__price">
@@ -187,11 +200,11 @@
             </div>
             <div class="package-card__commission">
               <span class="package-card__commission-label">Your Commission</span>
-              <span class="commission glow-text" data-value="749.75">$0</span>
+              <span class="commission" data-value="749.75">$0</span>
             </div>
           </article>
 
-          <article class="package-card reveal-scale" data-delay="2">
+          <article class="package-card" data-scroll="scale-up" data-scroll-delay="3">
             <div class="package-card__badge">Pro</div>
             <h3>Advanced Premium Website</h3>
             <div class="package-card__price">
@@ -199,7 +212,7 @@
             </div>
             <div class="package-card__commission">
               <span class="package-card__commission-label">Your Commission</span>
-              <span class="commission glow-text" data-value="1125">$0</span>
+              <span class="commission" data-value="1125">$0</span>
             </div>
           </article>
         </div>
@@ -207,26 +220,29 @@
     </section>
 
     <!-- Care Plans -->
-    <section id="care" class="section care">
+    <section id="care" class="section care" data-section>
       <div class="container">
-        <header class="section-header reveal">
-          <p class="eyebrow">Recurring Revenue</p>
-          <h2 class="section-title">Website Care Plans</h2>
-          <p class="section-header__note">No commission on monthly care plans.</p>
+        <header class="section-header" data-scroll="fade-up">
+          <p class="eyebrow" data-scroll="fade-up" data-scroll-delay="1">Recurring Revenue</p>
+          <h2 class="section-title">
+            <span class="title-line" data-scroll="line-up" data-scroll-delay="2">Website Care Plans</span>
+          </h2>
+          <p class="section-header__note" data-scroll="fade-up" data-scroll-delay="3">No commission on monthly care plans.</p>
+          <div class="section-header__line" data-scroll="line-grow"></div>
         </header>
 
         <div class="care-grid">
-          <article class="care-card reveal-scale" data-delay="0">
+          <article class="care-card" data-scroll="fade-up" data-scroll-delay="1">
             <div class="care-card__bar"></div>
             <h3>Basic Care</h3>
             <p class="care-card__price"><span data-value="79">$0</span><small>/month</small></p>
           </article>
-          <article class="care-card reveal-scale" data-delay="1">
+          <article class="care-card" data-scroll="fade-up" data-scroll-delay="2">
             <div class="care-card__bar"></div>
             <h3>Growth Care</h3>
             <p class="care-card__price"><span data-value="149">$0</span><small>/month</small></p>
           </article>
-          <article class="care-card care-card--featured reveal-scale" data-delay="2">
+          <article class="care-card care-card--featured" data-scroll="fade-up" data-scroll-delay="3">
             <div class="care-card__bar"></div>
             <h3>Premium Care</h3>
             <p class="care-card__price"><span data-value="249">$0</span><small>/month</small></p>
@@ -236,13 +252,13 @@
     </section>
 
     <!-- Sales Line -->
-    <section class="section sales-line">
+    <section class="section sales-line" data-section>
       <div class="container">
-        <div class="sales-line__box reveal">
-          <div class="sales-line__icon" aria-hidden="true">
+        <div class="sales-line__box" data-scroll="clip-up">
+          <div class="sales-line__icon" data-scroll="rotate-in" data-scroll-delay="2" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none"><path d="M4 16h24M20 8l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <p class="sales-line__text">
+          <p class="sales-line__text" data-scroll="fade-left" data-scroll-delay="3">
             We build premium business websites in as little as <strong>72 hours</strong>, with high-end design, animations, graphics, mobile optimization, contact forms, and basic SEO — at a more accessible price than traditional agencies.
           </p>
         </div>
@@ -250,13 +266,13 @@
     </section>
 
     <!-- Important -->
-    <section class="section important">
+    <section class="section important" data-section>
       <div class="container">
-        <div class="important__box reveal">
+        <div class="important__box" data-scroll="blur-in">
           <div class="important__icon" aria-hidden="true">!</div>
           <div>
             <span class="important__label">Important</span>
-            <p>Commission is paid only after the client pays for the website package.</p>
+            <p>Commission is paid only after the client pays for the website package. All sales terms are subject to our <button type="button" class="inline-legal-link" data-open-legal>Legal Terms & Policies</button>.</p>
           </div>
         </div>
       </div>
@@ -264,11 +280,37 @@
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>&copy; Premium Web — Agent Sales Guide</p>
+    <div class="container footer__inner">
+      <p class="footer__copy">&copy; Premium Web — Agent Sales Guide</p>
+      <p class="footer__disclaimer">Informational only. Not a binding offer. Prices, packages, and commissions may change at any time without notice.</p>
+      <button type="button" class="footer__legal-btn" id="open-legal" aria-haspopup="dialog">
+        Legal Terms &amp; Policies
+      </button>
     </div>
   </footer>
 
+  <div class="legal-modal" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
+    <div class="legal-modal__backdrop" data-close-legal></div>
+    <div class="legal-modal__panel">
+      <header class="legal-modal__header">
+        <div>
+          <h2 id="legal-modal-title">Legal Terms & Policies</h2>
+          <p class="legal-modal__sub">Read carefully — protects Premium Web and all Agents using this guide.</p>
+        </div>
+        <button type="button" class="legal-modal__close" id="close-legal" aria-label="Close">&times;</button>
+      </header>
+      <div class="legal-modal__body" id="legal-modal-body">
+        <p class="legal-modal__loading">Loading policies…</p>
+      </div>
+      <footer class="legal-modal__footer">
+        <p class="legal-modal__accept-note">By using this Sales Guide you agree to these terms. Nothing here is a guarantee or binding commitment.</p>
+        <button type="button" class="legal-modal__agree" id="agree-legal">I Agree &amp; Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="theme.js"></script>
   <script src="script.js"></script>
+  <script src="legal.js"></script>
 </body>
 </html>
