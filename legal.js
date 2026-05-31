@@ -81,11 +81,4 @@
     if (modal.hidden) return;
     if (e.key === 'Escape') closeModal();
   });
-
-  /* First visit: prompt to review terms */
-  try {
-    if (!localStorage.getItem(STORAGE_KEY)) {
-      setTimeout(openModal, 800);
-    }
-  } catch (_) { /* ignore */ }
 })();

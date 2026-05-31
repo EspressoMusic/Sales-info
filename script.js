@@ -50,7 +50,7 @@
 
     if (prefersReducedMotion) {
       scrollEls.forEach((el) => el.classList.add('is-scrolled-in'));
-      document.querySelectorAll('.advantage-card, .package-card, .care-card').forEach((el) => {
+      document.querySelectorAll('.advantage-card, .package-card, .care-card, .hosting-card').forEach((el) => {
         el.classList.add('is-scrolled-in');
       });
       return;
@@ -63,7 +63,7 @@
           const el = entry.target;
           el.classList.add('is-scrolled-in');
 
-          const card = el.closest('.advantage-card, .package-card, .care-card');
+          const card = el.closest('.advantage-card, .package-card, .care-card, .hosting-card');
           if (card && el === card) card.classList.add('is-scrolled-in');
 
           observer.unobserve(el);
@@ -74,7 +74,7 @@
 
     scrollEls.forEach((el) => observer.observe(el));
 
-    document.querySelectorAll('.advantage-card, .package-card, .care-card').forEach((card) => {
+    document.querySelectorAll('.advantage-card, .package-card, .care-card, .hosting-card').forEach((card) => {
       observer.observe(card);
     });
   }
@@ -146,18 +146,24 @@
     requestAnimationFrame(tick);
   }
 
-  function burstConfetti(element) {
+  function burstConfetti(element, useGold) {
     if (prefersReducedMotion) return;
 
     const rect = element.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const colors = isLight
-      ? ['#171717', '#404040', '#737373', '#a3a3a3', '#d4d4d4']
-      : ['#ffffff', '#d4d4d4', '#a3a3a3', '#737373', '#525252'];
+    const isGold = useGold === true || element.hasAttribute('data-confetti-gold');
+    let colors;
+    if (isGold) {
+      colors = ['#ffd700', '#ffec8b', '#daa520', '#fff8dc', '#f5e6a3', '#d4af37'];
+    } else if (isLight) {
+      colors = ['#171717', '#404040', '#737373', '#a3a3a3', '#d4d4d4'];
+    } else {
+      colors = ['#ffffff', '#d4d4d4', '#a3a3a3', '#737373', '#525252'];
+    }
 
-    const count = 56;
+    const count = isGold ? 72 : 56;
 
     for (let i = 0; i < count; i++) {
       const piece = document.createElement('span');
@@ -182,12 +188,73 @@
     }
   }
 
+  let endConfettiFired = false;
+
+  function rainConfetti() {
+    if (prefersReducedMotion || endConfettiFired) return;
+    endConfettiFired = true;
+
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const colors = isLight
+      ? ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7', '#fd79a8', '#b8860b']
+      : ['#ffd700', '#ffec8b', '#ffffff', '#d4af37', '#daa520', '#ff6b6b', '#4ecdc4', '#a3a3a3'];
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    function spawnWave(count, delayBase) {
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-rain-piece';
+        piece.style.left = Math.random() * vw + 'px';
+        piece.style.top = (-Math.random() * vh * 0.6 - 10) + 'px';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        const size = Math.random() * 12 + 8;
+        piece.style.width = size + 'px';
+        piece.style.height = (Math.random() * 10 + 6) + 'px';
+        piece.style.borderRadius = Math.random() > 0.35 ? '2px' : '50%';
+        piece.style.setProperty('--drift', ((Math.random() - 0.5) * 140).toFixed(0) + 'px');
+        piece.style.setProperty('--fall', (vh + Math.random() * 240).toFixed(0) + 'px');
+        piece.style.setProperty('--rot', (Math.random() * 720 + 180).toFixed(0) + 'deg');
+        piece.style.animationDuration = (2.8 + Math.random() * 2.2).toFixed(2) + 's';
+        piece.style.animationDelay = (delayBase + Math.random() * 1.2).toFixed(2) + 's';
+        document.body.appendChild(piece);
+        piece.addEventListener('animationend', () => piece.remove());
+      }
+    }
+
+    spawnWave(80, 0);
+    spawnWave(70, 0.6);
+    spawnWave(60, 1.4);
+  }
+
+  function initEndConfetti() {
+    const footer = document.querySelector('.footer');
+    if (!footer || prefersReducedMotion) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          rainConfetti();
+          observer.disconnect();
+        });
+      },
+      { threshold: 0.25, rootMargin: '0px 0px 0px 0px' }
+    );
+
+    observer.observe(footer);
+  }
+
   function animatePackageCounters(card) {
     card.querySelectorAll('.price, .commission').forEach((el) => {
-      animateCounter(el, parseFloat(el.dataset.value), 1200, true);
+      const onComplete = el.hasAttribute('data-confetti-gold')
+        ? (node) => burstConfetti(node, true)
+        : undefined;
+      animateCounter(el, parseFloat(el.dataset.value), 1200, true, onComplete);
     });
     card.querySelectorAll('.care-card__price span[data-value]').forEach((el) => {
-      animateCounter(el, parseFloat(el.dataset.value), 900, true, burstConfetti);
+      animateCounter(el, parseFloat(el.dataset.value), 900, true, (node) => burstConfetti(node));
     });
   }
 
@@ -238,6 +305,7 @@
   initScrollAnimations();
   initMessageWords();
   initCounters();
+  initEndConfetti();
   updateProgress();
   updateNav();
   updateActiveNav();
